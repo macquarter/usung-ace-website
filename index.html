@@ -55,6 +55,14 @@
             pointer-events: auto;
             transform: translateY(0) translateX(-50%);
         }
+        /* right-anchored dropdown variant (e.g. 고객센터) */
+        .dropdown.dropdown-right {
+            transform: translateY(10px) translateX(0);
+        }
+        .nav-item:hover > .dropdown.dropdown-right,
+        .dropdown.dropdown-right:hover {
+            transform: translateY(0) translateX(0);
+        }
         /* 마우스가 버튼 → 드롭다운으로 이동할 때 끊기지 않도록 보이지 않는 다리 */
         .nav-item::after {
             content: '';
@@ -597,41 +605,23 @@
 
                     <!-- 고객센터 (Customer Center) -->
                     <div class="nav-item relative">
-                        <button onclick="navigate('notice')" class="nav-link px-4 py-2 rounded-full text-[13px] font-semibold text-white/85 hover:text-white hover:bg-white/10 transition-colors flex items-center gap-1">
-                            고객센터
-                            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
-                        </button>
-                        <div class="dropdown absolute top-full right-0 mt-3 w-[420px] bg-white/95 backdrop-blur-2xl border border-black/5 rounded-[1.75rem] shadow-[0_40px_120px_-30px_rgba(0,0,0,.35)] overflow-hidden z-50">
-                            <div class="p-4 space-y-1.5">
-                                <button onclick="navigate('notice')" class="w-full flex items-start gap-4 p-4 rounded-2xl hover:bg-red-50 transition text-left group">
-                                    <div class="flex-shrink-0 w-11 h-11 rounded-xl bg-gradient-to-br from-red-500 to-rose-600 flex items-center justify-center text-white shadow-lg shadow-red-500/20">
-                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
-                                    </div>
-                                    <div class="flex-1">
-                                        <div class="text-[15px] font-black text-black group-hover:text-red-600 transition">공지사항</div>
-                                        <div class="text-[12px] text-black/50 mt-0.5">A/S 안내, 이벤트, 중요 공지를 확인하세요</div>
-                                    </div>
+                        <button onclick="navigate('notice')" class="nav-link px-4 py-2 rounded-full text-[13px] font-semibold text-white/85 hover:text-white hover:bg-white/10 transition-colors">고객센터</button>
+                        <div class="dropdown dropdown-right absolute top-full right-0 mt-3 w-[360px] bg-white/95 backdrop-blur-2xl border border-black/5 rounded-[1.75rem] shadow-[0_40px_120px_-30px_rgba(0,0,0,.35)] overflow-hidden z-50">
+                            <div class="p-3">
+                                <button onclick="navigate('notice')" class="w-full p-4 rounded-2xl hover:bg-red-50 transition text-left group">
+                                    <div class="text-[15px] font-black text-black group-hover:text-red-600 transition">공지사항</div>
+                                    <div class="text-[12px] text-black/50 mt-0.5">A/S 안내, 이벤트, 중요 공지를 확인하세요</div>
                                 </button>
-                                <button onclick="navigate('board')" class="w-full flex items-start gap-4 p-4 rounded-2xl hover:bg-blue-50 transition text-left group">
-                                    <div class="flex-shrink-0 w-11 h-11 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-white shadow-lg shadow-blue-500/20">
-                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></svg>
-                                    </div>
-                                    <div class="flex-1">
-                                        <div class="text-[15px] font-black text-black group-hover:text-blue-600 transition">게시판</div>
-                                        <div class="text-[12px] text-black/50 mt-0.5">고객 문의, 시공 후기, Q&amp;A를 남겨주세요</div>
-                                    </div>
+                                <button onclick="navigate('board')" class="w-full p-4 rounded-2xl hover:bg-blue-50 transition text-left group">
+                                    <div class="text-[15px] font-black text-black group-hover:text-blue-600 transition">게시판</div>
+                                    <div class="text-[12px] text-black/50 mt-0.5">고객 문의, 시공 후기, Q&amp;A를 남겨주세요</div>
                                 </button>
-                                <button onclick="navigate('archive')" class="w-full flex items-start gap-4 p-4 rounded-2xl hover:bg-emerald-50 transition text-left group">
-                                    <div class="flex-shrink-0 w-11 h-11 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-white shadow-lg shadow-emerald-500/20">
-                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8v13H3V8"/><path d="M1 3h22v5H1z"/><path d="M10 12h4"/></svg>
-                                    </div>
-                                    <div class="flex-1">
-                                        <div class="text-[15px] font-black text-black group-hover:text-emerald-600 transition">자료실</div>
-                                        <div class="text-[12px] text-black/50 mt-0.5">카탈로그, 도면, 인증서를 다운로드하세요</div>
-                                    </div>
+                                <button onclick="navigate('archive')" class="w-full p-4 rounded-2xl hover:bg-emerald-50 transition text-left group">
+                                    <div class="text-[15px] font-black text-black group-hover:text-emerald-600 transition">자료실</div>
+                                    <div class="text-[12px] text-black/50 mt-0.5">카탈로그, 도면, 인증서를 다운로드하세요</div>
                                 </button>
                             </div>
-                            <div class="bg-[#fafafa] border-t border-black/5 p-4 flex items-center justify-between">
+                            <div class="bg-[#fafafa] border-t border-black/5 px-5 py-4 flex items-center justify-between">
                                 <div>
                                     <div class="text-[10px] tracking-[0.2em] font-bold text-black/40">TEL</div>
                                     <div class="text-[15px] font-black text-black">1588-9123</div>
